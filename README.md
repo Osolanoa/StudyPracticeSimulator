@@ -40,7 +40,7 @@ The Costa Rica mathematics course has six mixed practice tests of ten questions 
 
 The CCAR-P course contains **126 unique questions** retained from the original 163-question third-party practice PDF collection after removal of 37 duplicate/near-duplicate entries. Nine visual question matrices were adapted into equivalent multi-select exercises. The bank is organized into **13 mixed practice tests** (12 of ten questions and one of six); every ten-question test spans at least six domains, and no test repeats a question from the same original PDF page. Question presentation order is shuffled on each attempt. Timed exams can include up to 126 questions, with detailed per-option feedback.
 
-**Progress preservation:** The deduplicated mixed-group scores use `study_ccar-p_practice_tests_v3`, because the 13 new groups must not inherit scores from unrelated previous groups. Earlier v1/v2 practice results remain archived in `study_ccar-p_practice_tests` and `study_ccar-p_practice_tests_v2`. Per-question attempts and bookmarks are mapped from removed duplicate IDs to retained IDs where appropriate; original historical records are not deleted. Existing exam results remain saved. See [deduplication audit](courses/ccar-p/DEDUP_AUDIT_V3.md) for all 37 canonical-ID decisions. Suggested answer keys are from third-party PDFs, not official Anthropic certification materials or independently verified keys. Run `node tests/ccar-course-smoke.test.js` and `node tests/ccar-p-dedup-v3.test.js` for content-integrity checks.
+**Progress preservation:** The deduplicated mixed-group scores use `study_ccar-p_practice_tests_v3`, because the 13 new groups must not inherit scores from unrelated previous groups. Earlier v1/v2 practice results remain archived in `study_ccar-p_practice_tests` and `study_ccar-p_practice_tests_v2`. Per-question attempts and bookmarks are mapped from removed duplicate IDs to retained IDs where appropriate; original historical records are not deleted. Existing exam results remain saved. See [deduplication audit](courses/ccar-p/DEDUP_AUDIT_V3.md) for all 37 canonical-ID decisions. Suggested answer keys are from third-party PDFs, not official Anthropic certification materials or independently verified keys. Run `node --test tests/*.test.js tests/*.test.cjs` for all checks.
 
 No installation is required. Course scripts load with relative classic script URLs, so the application normally also works from `file://`.
 
@@ -55,6 +55,8 @@ Cloudflare Pages, Netlify, Vercel static deployment, and other ordinary static h
 Copy `courses/example/`, edit its configuration and questions, register the folder ID in `js/loader.js`, then open `?course=your-course-id`. See [creating a course](docs/creating-a-course.md) and the [question schema](docs/question-schema.md).
 
 ## LocalStorage behavior
+
+An unfinished exam or practice is saved per course (`study_<course>_active_session`) and can be resumed from the dashboard. Exam time only runs while the session is open. The session is ignored if any of its questions is no longer in the bank.
 
 Progress uses a course namespace, for example `study_az900_question_history` or `study_example_question_history`. Courses therefore do not mix bookmarks, statistics, exams, settings, or themes.
 
