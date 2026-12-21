@@ -2,7 +2,7 @@
    question view and finer edges. Uses the existing mint/blue palette. */
 :root{
   --rf-mint:#afd9d5; --rf-blue:#8fb4ff;
-  --rf-azure:#7aa8ff; --rf-ccar:#ad8fff; --rf-math:#6fd6c4;
+  --rf-azure:#7aa8ff; --rf-ccar:#ad8fff; --rf-terraform:#f0b27a; --rf-math:#6fd6c4;
   --rf-edge:rgba(214,228,245,.14); --rf-edge-hi:rgba(255,255,255,.10);
   --rf-ease:cubic-bezier(.2,.8,.2,1);
   /* Type and spacing scale */
@@ -24,10 +24,11 @@
 #app:not(#pm-a):not(#pm-b) .btn.secondary{background:transparent!important;border-color:var(--rf-edge)!important;color:#dbe5f2!important}
 #app:not(#pm-a):not(#pm-b) .btn.secondary:hover:not(:disabled){border-color:rgba(214,228,245,.32)!important;color:#fff!important;background:rgba(255,255,255,.04)!important}
 
-/* 2. Course cards: three columns on wide screens, one hue per course. */
-@media (min-width:1100px){#app .cosmos-landing .cosmos-course-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* 2. Course cards: two columns on wide screens, one hue per course. */
+@media (min-width:1100px){#app .cosmos-landing .cosmos-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #app .cosmos-course--az900{--rf-hue:var(--rf-azure)}
 #app .cosmos-course--ccar-p{--rf-hue:var(--rf-ccar)}
+#app .cosmos-course--terraform-004{--rf-hue:var(--rf-terraform)}
 #app .cosmos-course--matematicas-9-mep{--rf-hue:var(--rf-math)}
 #app:not(#pm-a):not(#pm-b) .cosmos-course .cosmos-course-symbol{color:var(--rf-hue,#fff)!important;
   border-color:color-mix(in srgb,var(--rf-hue,#fff) 45%,transparent)!important;

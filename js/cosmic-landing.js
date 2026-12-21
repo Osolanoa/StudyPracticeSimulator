@@ -13,6 +13,7 @@
     mistakes: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 5-5 5 5M12 2v12a7 7 0 1 0 7 7"/><path d="M8 19h8"/></svg>',
     exam: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg>',
     cloud: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18a4 4 0 0 1-1-7.9A7 7 0 0 1 18 10a4 4 0 1 1 0 8H6Z"/></svg>',
+    terraform: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/><path d="M12 10v2m-5.5 2v-2h11v2"/></svg>',
     math: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h4m-2-2v4m5-2h4M7 15h4m3-2 4 4m0-4-4 4"/></svg>'
   };
   const esc = value => String(value).replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -25,7 +26,7 @@
     const cards=overview.map(({course,progress},i)=>{
       const p=percent(progress),math=course.id.includes('matematicas');
       return '<article data-cosmic-card="'+esc(course.id)+'" role="button" tabindex="0" aria-label="Open '+esc(course.name)+'" class="cosmos-course '+(math?'cosmos-course--math':'cosmos-course--azure')+' cosmos-course--'+esc(course.id)+'">'+
-        '<div class="cosmos-course-visual" aria-hidden="true"><span class="cosmos-course-symbol">'+(math?icons.math:course.id==='ccar-p'?icons.exam:icons.cloud)+'</span><span class="cosmos-course-orb"></span></div>'+
+        '<div class="cosmos-course-visual" aria-hidden="true"><span class="cosmos-course-symbol">'+(math?icons.math:course.id==='ccar-p'?icons.exam:course.id==='terraform-004'?icons.terraform:icons.cloud)+'</span><span class="cosmos-course-orb"></span></div>'+
         '<div class="cosmos-course-copy"><span class="cosmos-label">'+esc(course.shortName)+'</span><h3>'+esc(course.name)+'</h3><p>'+esc(course.description)+'</p>'+
         '<div class="cosmos-facts"><span>'+course.questionCount+' questions</span><span>'+progress.total+' practice tests</span></div>'+
         '<div class="cosmos-track-label"><span>Study progress</span><strong>'+p+'%</strong></div>'+

@@ -1,9 +1,10 @@
 (function () {
   /* Bump with every published change to js/ or courses/, together with loader.js?v= in index.html. */
-  const ASSET_VERSION = 'session-resume-v33-20261221';
+  const ASSET_VERSION = 'terraform-v34-20261221';
   const registry = [
     { id: 'az900', visible: true, name: 'Microsoft Azure Fundamentals', shortName: 'AZ-900', description: 'Practice simulator for Microsoft Azure Fundamentals.', questionCount: 200, questionsPerPractice: 10 },
     { id: 'ccar-p', visible: true, name: 'Claude Certified Architect – Professional', shortName: 'CCAR-P', description: '126 unique Claude architecture practice questions with detailed explanations.', questionCount: 126, questionsPerPractice: 10, includePartialPracticeGroup: true, practiceRecordsKey: 'practiceTestsV3' },
+    { id: 'terraform-004', visible: true, name: 'HashiCorp Certified: Terraform Associate (004)', shortName: 'Terraform 004', description: 'Terraform Associate (004) practice questions with detailed explanations.', questionCount: 0, questionsPerPractice: 10, includePartialPracticeGroup: true },
     { id: 'matematicas-9-mep', visible: true, name: 'Matemáticas 9.º Año — MEP', shortName: 'Matemáticas 9.º', description: '170 ejercicios de 2025 y 2026 con preguntas y procedimientos explicados.', questionCount: 170, questionsPerPractice: 10 },
     { id: 'example', visible: false, name: 'Example', shortName: 'Example', description: 'A minimal template course that demonstrates the generic study simulator.', questionCount: 3, questionsPerPractice: 10 }
   ];
