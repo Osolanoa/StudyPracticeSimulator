@@ -24,9 +24,11 @@ css/style.css
 js/app.js          generic simulator engine
 js/storage.js      course-namespaced browser storage
 js/visuals.js      reusable visual renderer
+js/question-import.js  private question files, kept in the browser
 js/loader.js       static course loader and registry
 courses/az900/     audited Microsoft Azure Fundamentals course pack
 courses/ccar-p/    126-unique-question Claude Certified Architect – Professional practice set
+courses/terraform-004/  Terraform Associate (004) settings; questions come from a private file
 courses/example/   three-question authoring template
 courses/matematicas-9-mep/  Spanish ninth-year mathematics (60 questions)
 docs/              schema and course-authoring guides
@@ -41,6 +43,8 @@ The Costa Rica mathematics course has six mixed practice tests of ten questions 
 The CCAR-P course contains **126 unique questions** retained from the original 163-question third-party practice PDF collection after removal of 37 duplicate/near-duplicate entries. Nine visual question matrices were adapted into equivalent multi-select exercises. The bank is organized into **13 mixed practice tests** (12 of ten questions and one of six); every ten-question test spans at least six domains, and no test repeats a question from the same original PDF page. Question presentation order is shuffled on each attempt. Timed exams can include up to 126 questions, with detailed per-option feedback.
 
 **Progress preservation:** The deduplicated mixed-group scores use `study_ccar-p_practice_tests_v3`, because the 13 new groups must not inherit scores from unrelated previous groups. Earlier v1/v2 practice results remain archived in `study_ccar-p_practice_tests` and `study_ccar-p_practice_tests_v2`. Per-question attempts and bookmarks are mapped from removed duplicate IDs to retained IDs where appropriate; original historical records are not deleted. Existing exam results remain saved. See [deduplication audit](courses/ccar-p/DEDUP_AUDIT_V3.md) for all 37 canonical-ID decisions. Suggested answer keys are from third-party PDFs, not official Anthropic certification materials or independently verified keys. Run `node --test tests/*.test.js tests/*.test.cjs` for all checks.
+
+The Terraform Associate (004) course has **no questions in this repository**. The learner imports a private JSON file, which is kept only in that browser; see [private question files](docs/question-schema.md#private-question-files). Do not commit question files. Its areas follow the public exam content list. The exam sizes and 70% passing score are simulator choices, because HashiCorp publishes neither.
 
 No installation is required. Course scripts load with relative classic script URLs, so the application normally also works from `file://`.
 

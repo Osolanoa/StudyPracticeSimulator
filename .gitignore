@@ -6,6 +6,9 @@ desktop.ini
 .idea/
 *.swp
 
+# Private question files (never publish them)
+*.questions.json
+
 # Local environment and temporary artifacts
 .env
 .env.*

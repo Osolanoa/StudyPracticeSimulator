@@ -2,7 +2,7 @@
    question view and finer edges. Uses the existing mint/blue palette. */
 :root{
   --rf-mint:#afd9d5; --rf-blue:#8fb4ff;
-  --rf-azure:#7aa8ff; --rf-ccar:#ad8fff; --rf-math:#6fd6c4;
+  --rf-azure:#7aa8ff; --rf-ccar:#ad8fff; --rf-terraform:#f0b27a; --rf-math:#6fd6c4;
   --rf-edge:rgba(214,228,245,.14); --rf-edge-hi:rgba(255,255,255,.10);
   --rf-ease:cubic-bezier(.2,.8,.2,1);
   /* Type and spacing scale */
@@ -24,10 +24,11 @@
 #app:not(#pm-a):not(#pm-b) .btn.secondary{background:transparent!important;border-color:var(--rf-edge)!important;color:#dbe5f2!important}
 #app:not(#pm-a):not(#pm-b) .btn.secondary:hover:not(:disabled){border-color:rgba(214,228,245,.32)!important;color:#fff!important;background:rgba(255,255,255,.04)!important}
 
-/* 2. Course cards: three columns on wide screens, one hue per course. */
-@media (min-width:1100px){#app .cosmos-landing .cosmos-course-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* 2. Course cards: two columns on wide screens, one hue per course. */
+@media (min-width:1100px){#app .cosmos-landing .cosmos-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 #app .cosmos-course--az900{--rf-hue:var(--rf-azure)}
 #app .cosmos-course--ccar-p{--rf-hue:var(--rf-ccar)}
+#app .cosmos-course--terraform-004{--rf-hue:var(--rf-terraform)}
 #app .cosmos-course--matematicas-9-mep{--rf-hue:var(--rf-math)}
 #app:not(#pm-a):not(#pm-b) .cosmos-course .cosmos-course-symbol{color:var(--rf-hue,#fff)!important;
   border-color:color-mix(in srgb,var(--rf-hue,#fff) 45%,transparent)!important;
@@ -80,3 +81,15 @@
 #app:not(#pm-a):not(#pm-b) .side{border-right-color:var(--rf-edge)!important}
 
 @media (prefers-reduced-motion:reduce){#app .pm-nav-pill,#app .qdots i{transition:none}#app .question-card .feedback{animation:none}}
+
+/* Import screen for courses whose questions come from a private file */
+#app .bank-import{max-width:720px;margin:0 auto}
+#app .bank-import .card{margin-top:var(--rf-s3)}
+#app .bank-import .card p{overflow-wrap:anywhere}
+#app .bank-import input[type="file"]{display:block;width:100%;margin-top:.4rem;color:#dbe5f2;font:inherit}
+#app .bank-import .actions{margin-top:var(--rf-s4)}
+#app .bank-import input[type="file"]::file-selector-button{min-height:44px;margin-right:.8rem;padding:.5rem 1rem;border:1px solid var(--rf-edge);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:inherit;cursor:pointer}
+
+/* Keep the indentation of code shown in questions and options */
+#app .question,#app .option>span,#app .option-rationales b,#app .review h3{white-space:pre-wrap;overflow-wrap:anywhere}
+#app .option-rationales b{vertical-align:top}
