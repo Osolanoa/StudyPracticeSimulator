@@ -1,4 +1,6 @@
 (function () {
+  /* Bump with every published change to js/ or courses/, together with loader.js?v= in index.html. */
+  const ASSET_VERSION = 'session-resume-v33-20261221';
   const registry = [
     { id: 'az900', visible: true, name: 'Microsoft Azure Fundamentals', shortName: 'AZ-900', description: 'Practice simulator for Microsoft Azure Fundamentals.', questionCount: 200, questionsPerPractice: 10 },
     { id: 'ccar-p', visible: true, name: 'Claude Certified Architect – Professional', shortName: 'CCAR-P', description: '126 unique Claude architecture practice questions with detailed explanations.', questionCount: 126, questionsPerPractice: 10, includePartialPracticeGroup: true, practiceRecordsKey: 'practiceTestsV3' },
@@ -49,7 +51,7 @@
   }
   function load(src, token) {
     return new Promise((resolve, reject) => {
-      const script = document.createElement('script'); const isCcarV3 = window.STUDY_COURSE_ID === 'ccar-p' && (src === './courses/ccar-p/config.js' || src === './courses/ccar-p/questions.js' || src === './js/storage.js'); const version = src === './js/app.js' ? '?v=static-space-v32-20261126' : isCcarV3 ? '?v=polish-v29-20261126' : (window.STUDY_COURSE_ID === 'matematicas-9-mep' ? '?v=mep170-polish-v29-20261126' : ''); script.src = src + version;
+      const script = document.createElement('script'); script.src = src + '?v=' + ASSET_VERSION;
       script.onload = () => token === request ? resolve() : reject(new Error('Stale course request'));
       script.onerror = () => reject(new Error('Course asset could not load'));
       document.body.appendChild(script);

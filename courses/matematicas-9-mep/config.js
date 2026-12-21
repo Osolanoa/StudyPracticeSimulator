@@ -208,6 +208,12 @@ window.COURSE_CONFIG = {
     "Dark": "Oscuro",
     "Light": "Claro",
     "Study preferences": "Preferencias de estudio",
-    "Data": "Datos"
+    "Data": "Datos",
+    "In progress": "En curso",
+    "Resume session": "Continuar sesión",
+    "Discard session": "Descartar sesión",
+    "You have a session in progress. Discard it and start a new one?": "Tienes una sesión en curso. ¿Descartarla y empezar otra?",
+    "Discard the session in progress? Its answers will be lost.": "¿Descartar la sesión en curso? Se perderán sus respuestas.",
+    "Shortcuts: 1–9 choose an option, ←/→ navigate, M marks for review.": "Atajos: 1–9 eligen una opción, ←/→ cambian de pregunta y M marca para repasar."
   }
 };
