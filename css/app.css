@@ -4560,6 +4560,14 @@ html body,html body[data-cosmic-view]{background:radial-gradient(1200px 700px at
 
 @media (prefers-reduced-motion:reduce){#app .pm-nav-pill,#app .qdots i{transition:none}#app .question-card .feedback{animation:none}}
 
+/* Import screen for courses whose questions come from a private file */
+#app .bank-import{max-width:720px;margin:0 auto}
+#app .bank-import .card{margin-top:var(--rf-s3)}
+#app .bank-import .card p{overflow-wrap:anywhere}
+#app .bank-import input[type="file"]{display:block;width:100%;margin-top:.4rem;color:#dbe5f2;font:inherit}
+#app .bank-import .actions{margin-top:var(--rf-s4)}
+#app .bank-import input[type="file"]::file-selector-button{min-height:44px;margin-right:.8rem;padding:.5rem 1rem;border:1px solid var(--rf-edge);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:inherit;cursor:pointer}
+
 /* @source ./css/question-polish-v29.css */
 /* V29: course-card motion on answer options, and the ribbon bookmark. */
 

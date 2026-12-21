@@ -40,3 +40,20 @@ visual: {
 ```
 
 For a histogram, `edges` has one more entry than `frequencies`; intervals must be contiguous and increasing. For a parabola, supply numerical `a`, `b`, `c`, `xRange`, and `yRange`. The mathematics course provides working examples of all thirteen types. Keep diagram data synchronized with the problem and do not label an unknown with its answer before the learner responds.
+
+## Private question files
+
+A course with `importable: true`, both in its `config.js` and in the `js/loader.js` registry, has no `questions.js`. The learner imports a JSON file instead. It is checked in full, stored in IndexedDB and never uploaded, so each browser needs its own import. Name these files `*.questions.json`: `.gitignore` excludes them.
+
+```json
+{
+  "format": "study-question-bank",
+  "version": 1,
+  "course": "terraform-004",
+  "questions": []
+}
+```
+
+Each question uses the core fields above; `topic`, `difficulty`, `explanation` and one `optionExplanations` entry per option are required, and `visual` and `tags` are dropped. If any question is invalid, nothing is imported.
+
+The order of `questions` defines the practice tests. In a later version of the file, keep the existing order and add questions at the end: scores of any test whose questions change are cleared. Question history and bookmarks follow the question ID.

@@ -10,6 +10,7 @@ window.COURSE_CONFIG = {
   shortName: 'Terraform 004',
   description: 'Terraform Associate (004) practice questions with detailed answer explanations.',
   version: '2026-12-21',
+  importable: true, /* Questions come from a private file: js/question-import.js */
   questionsPerPractice: 10,
   includePartialPracticeGroup: true,
   shufflePracticeQuestionOrder: true,

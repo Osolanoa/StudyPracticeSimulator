@@ -28,7 +28,7 @@
       return '<article data-cosmic-card="'+esc(course.id)+'" role="button" tabindex="0" aria-label="Open '+esc(course.name)+'" class="cosmos-course '+(math?'cosmos-course--math':'cosmos-course--azure')+' cosmos-course--'+esc(course.id)+'">'+
         '<div class="cosmos-course-visual" aria-hidden="true"><span class="cosmos-course-symbol">'+(math?icons.math:course.id==='ccar-p'?icons.exam:course.id==='terraform-004'?icons.terraform:icons.cloud)+'</span><span class="cosmos-course-orb"></span></div>'+
         '<div class="cosmos-course-copy"><span class="cosmos-label">'+esc(course.shortName)+'</span><h3>'+esc(course.name)+'</h3><p>'+esc(course.description)+'</p>'+
-        '<div class="cosmos-facts"><span>'+course.questionCount+' questions</span><span>'+progress.total+' practice tests</span></div>'+
+        '<div class="cosmos-facts">'+(course.importable&&!course.questionCount?'<span>Import your question file</span>':'<span>'+course.questionCount+' questions</span><span>'+progress.total+' practice tests</span>')+'</div>'+
         '<div class="cosmos-track-label"><span>Study progress</span><strong>'+p+'%</strong></div>'+
         '<div class="cosmos-track" role="progressbar" aria-label="'+esc(course.shortName)+' completed" aria-valuenow="'+p+'" aria-valuemin="0" aria-valuemax="100"><span style="width:'+p+'%"></span></div>'+
         '</div>'+
