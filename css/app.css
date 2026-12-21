@@ -4568,6 +4568,10 @@ html body,html body[data-cosmic-view]{background:radial-gradient(1200px 700px at
 #app .bank-import .actions{margin-top:var(--rf-s4)}
 #app .bank-import input[type="file"]::file-selector-button{min-height:44px;margin-right:.8rem;padding:.5rem 1rem;border:1px solid var(--rf-edge);border-radius:12px;background:rgba(255,255,255,.06);color:#fff;font:inherit;cursor:pointer}
 
+/* Keep the indentation of code shown in questions and options */
+#app .question,#app .option>span,#app .option-rationales b,#app .review h3{white-space:pre-wrap;overflow-wrap:anywhere}
+#app .option-rationales b{vertical-align:top}
+
 /* @source ./css/question-polish-v29.css */
 /* V29: course-card motion on answer options, and the ribbon bookmark. */
 
